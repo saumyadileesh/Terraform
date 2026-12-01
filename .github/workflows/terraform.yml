@@ -1,23 +1,33 @@
+
 name: Test AWS OIDC Connection
 
 on:
   workflow_dispatch:
+
 # Need ID token write permission to use OIDC
 permissions:
   id-token: write
   contents: read
+
 jobs:
   run_job_with_aws:
     runs-on: ubuntu-latest
+
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
           role-to-assume: arn:aws:iam::021914193278:role/GitHub-terraform
           aws-region: us-east-1
-      - name: verify AWS identity
+
+      - name: Verify AWS identity
         run: aws sts get-caller-identity
+
       - name: Run Terraform init command
         run: terraform init
+
       - name: Run Terraform plan command
-        run: terraform plan    
+        run: terraform plan
