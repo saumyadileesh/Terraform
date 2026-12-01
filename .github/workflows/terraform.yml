@@ -16,4 +16,8 @@ jobs:
           role-to-assume: arn:aws:iam::021914193278:role/GitHub-terraform
           aws-region: us-east-1
       - name: verify AWS identity
-        run: aws sts get-caller-identity|
+        run: aws sts get-caller-identity
+      - name: Run Terraform init command
+        run: terraform init
+      - name: Run Terraform plan command
+        run: terraform plan    
